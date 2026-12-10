@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prototipo responsive de Conecta Empleo para tres segmentos de usuarios.">
+  <title>Conecta Empleo | Plataforma laboral</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Conecta Empleo, inicio">
+      <span class="brand-mark">C</span><span>Conecta<span class="brand-light">Empleo</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <a class="active" href="#inicio">Inicio</a>
+      <a href="#oportunidades">Oportunidades</a>
+      <a href="#asistente">Asistente IA</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" aria-label="Notificaciones" title="Notificaciones">♧</button>
+      <button class="profile-chip" aria-label="Perfil de usuario"><span class="avatar">U</span><span class="profile-name">Mi perfil</span></button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="welcome-row" id="inicio">
+      <div>
+        <p class="eyebrow">PLATAFORMA DE DESARROLLO PROFESIONAL</p>
+        <h1 id="welcomeTitle">Encuentra tu próxima oportunidad</h1>
+        <p class="subheading" id="welcomeText">Herramientas y oportunidades pensadas para tu siguiente paso profesional.</p>
+      </div>
+      <label class="segment-select-wrap">Vista de usuario
+        <select id="segmentSelect" aria-label="Seleccionar segmento">
+          <option value="student">Estudiante / recién egresado</option>
+          <option value="professional">Profesional experimentado</option>
+          <option value="career">Cambio de sector</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="search-panel" aria-label="Buscar oportunidades">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" placeholder="Buscar empleos, habilidades o empresas..." aria-label="Buscar">
+      <button class="btn btn-primary" id="searchButton">Buscar</button>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">ACCESO RÁPIDO</p><h2>¿Qué necesitas hoy?</h2></div><span class="muted small">Atajos personalizados</span></div>
+      <div class="quick-grid" id="quickGrid"></div>
+    </section>
+
+    <div class="content-layout">
+      <section class="main-column">
+        <section class="section-block" id="oportunidades">
+          <div class="section-heading"><div><p class="eyebrow">SELECCIÓN PARA TI</p><h2 id="listTitle">Oportunidades recomendadas</h2></div><button class="text-button" id="showAllButton">Ver todas →</button></div>
+          <div class="opportunity-list" id="opportunityList"></div>
+        </section>
+      </section>
+
+      <aside class="side-column">
+        <section class="ai-card" id="asistente">
+          <div class="ai-heading"><span class="ai-symbol">✦</span><div><p class="eyebrow">ASISTENCIA INTELIGENTE</p><h2 id="aiTitle">Tu asistente de carrera</h2></div></div>
+          <p id="aiDescription">Recibe sugerencias útiles y decide cuáles se ajustan a tus objetivos.</p>
+          <div class="ai-suggestion" id="aiSuggestion">Podemos revisar tu perfil y encontrar oportunidades acordes con tus intereses.</div>
+          <div class="ai-actions"><button class="btn btn-primary" id="recommendButton">Ver recomendación</button><button class="btn btn-outline" id="editButton">Editar criterios</button></div>
+          <p class="privacy-note">La IA sugiere; tú decides. Puedes modificar tus preferencias o ignorar cualquier recomendación.</p>
+        </section>
+        <section class="tip-card">
+          <span class="tip-icon">✓</span><div><h3>Tu información bajo control</h3><p>Revisa tus datos y preferencias antes de compartir tu perfil.</p></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <a class="selected" href="#inicio"><span>⌂</span>Inicio</a>
+    <a href="#oportunidades"><span>⌕</span>Explorar</a>
+    <a href="#asistente"><span>☆</span>Guardados</a>
+    <a href="#inicio"><span>○</span>Perfil</a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="criteriaDialog" class="criteria-dialog">
+    <form method="dialog" id="criteriaForm">
+      <div class="dialog-head"><div><p class="eyebrow">PERSONALIZACIÓN</p><h2>Editar mis criterios</h2></div><button class="icon-btn close-btn" aria-label="Cerrar">×</button></div>
+      <p class="muted">Ajusta tus preferencias. Las recomendaciones se actualizarán según tus elecciones.</p>
+      <label class="field-label" for="interestInput">Área o interés profesional</label>
+      <input id="interestInput" class="text-input" placeholder="Ej. Diseño, tecnología, administración">
+      <label class="field-label" for="modalitySelect">Modalidad preferida</label>
+      <select id="modalitySelect" class="text-input"><option>Indistinta</option><option>Remoto</option><option>Híbrido</option><option>Presencial</option></select>
+      <div class="dialog-actions"><button class="btn btn-outline" value="cancel">Cancelar</button><button class="btn btn-primary" id="saveCriteria" value="save">Guardar preferencias</button></div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
